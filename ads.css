@@ -1,0 +1,87 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+#createAdBtn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+
+#createAdBtn:hover { background-color: #2563eb; }
+
+#adList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.adItem {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  gap: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  align-items: flex-start;
+}
+
+.adItem img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.adInfo { flex: 1; }
+
+.adInfo h2 { margin: 0 0 10px 0; }
+.adInfo p { margin: 4px 0; }
+
+.adButtons button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-right: 8px;
+  transition: background 0.3s;
+}
+.adButtons button:hover { background-color: #2563eb; }
+
+.replyForm { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+.replyForm input, .replyForm textarea { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+.replyForm button { background-color: #16a34a; color:white; border:none; padding:8px; border-radius:5px; cursor:pointer; }
+.replyForm button:hover { background-color:#15803d; }
+
+.messageList {
+  margin-top: 10px;
+  background: #eef;
+  padding: 10px;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.messageList p { margin: 5px 0; padding:5px; background:#fff; border-radius:4px; }
+.msgSent { color: green; font-size:14px; display:none; }

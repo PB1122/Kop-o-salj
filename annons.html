@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skapa / Redigera Annons</title>
+<link rel="stylesheet" href="ads.css">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+h1 {
+  text-align: center;
+  margin: 20px 0;
+}
+
+form {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+form input, form select, form textarea {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+form button {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background-color: #2563eb;
+}
+
+#preview {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-top: 5px;
+  align-self: center;
+}
+</style>
+</head>
+<body>
+<div>
+<h1>Skapa / Redigera Annons</h1>
+<form id="adForm">
+  <input type="text" id="title" placeholder="Titel" required>
+  <input type="number" id="price" placeholder="Pris (kr)" required>
+  <textarea id="description" placeholder="Beskrivning" required></textarea>
+  <select id="category" required>
+    <option value="">Välj kategori</option>
+  </select>
+  <select id="region" required>
+    <option value="">Välj län</option>
+  </select>
+  <select id="city" required>
+    <option value="">Välj kommun</option>
+  </select>
+  <input type="file" id="image">
+  <img id="preview" src="" alt="Förhandsvisning">
+  <button type="submit">Spara annons</button>
+</form>
+</div>
+
+<script src="ads.js"></script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const adId = urlParams.get('id');  // För redigering
+const adForm = document.getElementById('adForm');
+const title = document.getElementById('title');
+const price = document.getElementById('price');
+const description = document.getElementById('description');
+const category = document.getElementById('category');
+const region = document.getElementById('region');
+const city = document.getElementById('city');
+const imageInput = document.getElementById('image');
+const preview = document.getElementById('preview');
+
+// Fyll kategorier och län
+getCategories().forEach(c => category.innerHTML += `<option value="${c}">${c}</option>`);
+getRegions().forEach(r => region.innerHTML += `<option value="${r}">${r}</option>`);
+
+// Alla kommuner per län (lägg in alla 290 i ads.js)
+const municipalities = {
+  "Stockholms län": ["Stockholm","Solna","Sundbyberg"],
+  "Skåne län": ["Malmö","Lund","Helsingborg"],
+  "Västra Götalands län": ["Göteborg","Borås","Mölndal"]
+  // fortsätt med alla län
+};
+
+// Uppdatera kommunlista när län väljs
+region.addEventListener('change',()=>{
+  const selected = region.value;
+  city.innerHTML = '<option value="">Välj kommun</option>';
+  if(municipalities[selected]){
+    municipalities[selected].forEach(c=>city.innerHTML += `<option value="${c}">${c}</option>`);
+  }
+});
+
+// Förhandsvisning av bild och skalning
+let imgData = '';
+imageInput.addEventListener('change', (e)=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(evt){
+      const img = new Image();
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        canvas.width = 150;
+        canvas.height = 150;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img,0,0,150,150);
+        imgData = canvas.toDataURL('image/jpeg',0.8);
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skapa/Redigera Annons</title>
+<link rel="stylesheet" href="ads.css">
+</head>
+<body>
+<h1>Skapa / Redigera Annons</h1>
+
+<form id="adForm">
+  <input type="text" id="title" placeholder="Titel" required>
+  <input type="number" id="price" placeholder="Pris" required>
+  <select id="category" required></select>
+  <select id="region" required></select>
+  <select id="city" required></select>
+  <textarea id="description" placeholder="Beskrivning"></textarea>
+  <input type="file" id="image">
+  <img id="preview" src="" alt="Förhandsgranskning" style="max-width:200px;margin-top:10px;">
+  <button type="submit">Spara Annons</button>
+</form>
+
+<script src="ads.js"></script>
+<script>
+populateSelects();
+
+const params = new URLSearchParams(window.location.search);
+const adId = params.get('id');
+if(adId) loadAd(adId);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
